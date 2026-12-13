@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0F1E4A" />
+  <title>VOCATIONAL SATHI AI | Free Education For Every Student.</title>
+
+  <!-- Critical Inline Paint & Crash-Proof Splash CSS -->
+  <style id="critical-paint-css">
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: "Inter", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    html.dark, html.dark body {
+      background-color: #020617;
+      color: #F1F5F9;
+    }
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #0F1E4A 0%, #3B0764 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #app-loader.loader-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .loader-bar-track {
+      width: 210px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px auto;
+    }
+    .loader-bar-fill {
+      width: 72%;
+      height: 100%;
+      background: linear-gradient(90deg, #60A5FA, #C084FC);
+      border-radius: 999px;
+      animation: loaderSlide 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes loaderSlide {
+      from { transform: translateX(-20%); }
+      to { transform: translateX(45%); }
+    }
+    #loader-bypass-btn {
+      margin-top: 14px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- Safe Icon Helper & Boot Fail-Safe -->
+  <script>
+    window.__CDN_STATUS__ = { tailwind: false, lucide: false, pdfjs: false };
+    window.safeCreateIcons = function() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+    };
+    window.dismissBootLoader = function() {
+      try {
+        var el = document.getElementById('app-loader');
+        if (el) {
+          el.classList.add('loader-hidden');
+          setTimeout(function() { if (el && el.parentNode) el.parentNode.removeChild(el); }, 400);
+        }
+        document.body.style.overflow = '';
+      } catch (e) {}
+    };
+    setTimeout(window.dismissBootLoader, 1100);
+  </script>
+
+  <script src="https://cdn.tailwindcss.com" onload="window.__CDN_STATUS__.tailwind=true" onerror="console.warn('Tailwind offline')"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" onload="window.__CDN_STATUS__.lucide=true; window.safeCreateIcons();" onerror="console.warn('Lucide offline')"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" onload="window.__CDN_STATUS__.pdfjs=true; if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}" onerror="console.warn('PDF.js offline')"></script>
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+              bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --color-primary: #0F1E4A;
+      --color-secondary: #6D28D9;
+    }
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(109, 40, 217, 0.35); border-radius: 9999px; }
+
+    /* Clean Print Stylesheet for Mock Test Papers & Printable Areas */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      header, aside, #nav-drawer-backdrop, #mobile-bottom-nav, #toast-container, #custom-modal, .no-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-sheet {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-purple-600 selection:text-white">
+
+  <!-- Crash-Proof Boot Loader -->
+  <div id="app-loader">
+    <div class="loader-logo-box">🎓</div>
+    <h1 style="font-size:20px;font-weight:800;margin:0;letter-spacing:0.4px;">VOCATIONAL SATHI AI</h1>
+    <p style="font-size:12px;color:#DDD6FE;margin:6px 0 0 0;">Organised by HNX MXCRO • Free Education For Every Student.</p>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <button id="loader-bypass-btn" type="button" onclick="window.dismissBootLoader()">
+      Open App Immediately / সরাসরি অ্যাপ খুলুন →
+    </button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+  <!-- Maintenance Screen -->
+  <div id="maintenance-screen" class="hidden fixed inset-0 z-[80] bg-slate-950/95 text-white flex-col items-center justify-center p-6 text-center no-print">
+    <div onclick="app.handleSecretTap()" class="text-4xl mb-3 cursor-pointer select-none">🛠️</div>
+    <h2 class="text-xl font-extrabold">Maintenance Mode Active</h2>
+    <p class="text-xs text-slate-300 mt-1 max-w-md">The platform is undergoing scheduled updates. Please check back shortly.</p>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="bg-purple-950 text-purple-100 text-[11px] font-semibold px-4 py-1.5 text-center truncate">
+      <span id="global-announcement-text">VOCATIONAL SATHI AI — Free Education For Every Student.</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="app.toggleDrawer()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Secret 5-Tap Trigger on Graduation Badge for Admin Login -->
+          <div onclick="app.handleSecretTap()" title="VOCATIONAL SATHI AI" class="w-8 h-8 rounded-xl brand-gradient text-white flex items-center justify-center font-extrabold text-sm shrink-0 select-none cursor-pointer">
+            🎓
+          </div>
+          <div onclick="app.navigate('home')" class="cursor-pointer min-w-0">
+            <p id="header-site-name" class="font-extrabold text-sm sm:text-base truncate">VOCATIONAL SATHI AI</p>
+            <p id="header-tagline" class="text-[10px] text-slate-500 truncate">Free Education For Every Student.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="app.toggleLanguage()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span id="lang-label">বাংলা</span>
+        </button>
+        <button onclick="app.toggleDarkMode()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Dark Mode">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="admin-active-pill" onclick="app.openAdminLogoutModal()" class="hidden px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold items-center gap-1 shadow">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Drawer -->
+  <div id="nav-drawer-backdrop" onclick="app.toggleDrawer(false)" class="hidden fixed inset-0 z-40 bg-black/50 no-print"></div>
+  <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 -translate-x-full transition-transform duration-200 flex flex-col p-4 no-print">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+      <div>
+        <p id="drawer-site-name" class="font-extrabold text-sm">VOCATIONAL SATHI AI</p>
+        <p id="drawer-org-name" class="text-[11px] text-slate-500">Organised by HNX MXCRO</p>
+      </div>
+      <button onclick="app.toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="admin-portal-switcher-box" class="hidden grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 my-3 text-xs font-bold">
+      <button id="switch-student-view-btn" onclick="app.switchPortal('student')" class="py-2 px-2 rounded-lg bg-white dark:bg-slate-900 text-blue-900 dark:text-white shadow-xs">Student View</button>
+      <button id="switch-admin-view-btn" onclick="app.switchPortal('admin')" class="py-2 px-2 rounded-lg text-slate-600 dark:text-slate-400">Admin Panel</button>
+    </div>
+
+    <nav id="sidebar-nav-list" class="flex-1 overflow-y-auto space-y-1 pr-1 mt-3"></nav>
+
+    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400 text-center">
+      Organised by HNX MXCRO • @hnxmxcro
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 pb-24"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <div id="mobile-bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-2 text-[11px] font-bold no-print">
+    <button onclick="app.navigate('home')" class="flex flex-col items-center gap-0.5 text-slate-700 dark:text-slate-300 hover:text-purple-600">
+      <i data-lucide="home" class="w-4 h-4"></i><span>Home</span>
+    </button>
+    <button onclick="app.navigate('library')" class="flex flex-col items-center gap-0.5 text-slate-700 dark:text-slate-300 hover:text-purple-600">
+      <i data-lucide="library" class="w-4 h-4"></i><span>Books</span>
+    </button>
+    <button onclick="app.navigate('mock-tests')" class="flex flex-col items-center gap-0.5 text-blue-700 dark:text-blue-400">
+      <i data-lucide="file-text" class="w-4 h-4"></i><span>Mock Test</span>
+    </button>
+    <button onclick="app.navigate('ai-solver')" class="flex flex-col items-center gap-0.5 text-purple-600 dark:text-purple-400">
+      <i data-lucide="sparkles" class="w-4 h-4"></i><span>AI Solver</span>
+    </button>
+    <button onclick="app.navigate('profile')" class="flex flex-col items-center gap-0.5 text-slate-700 dark:text-slate-300 hover:text-purple-600">
+      <i data-lucide="user" class="w-4 h-4"></i><span>Profile</span>
+    </button>
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4 no-print">
+    <div id="custom-modal-box" class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BILINGUAL DICTIONARY & CONSTANTS
+    // =========================================================================
+    const I18N = {
+      en: {
+        nav_home: "Home",
+        nav_subjects: "All 7 Subjects",
+        nav_library: "Textbook Library",
+        nav_chapter_study: "Chapter-Wise Study",
+        nav_mock_tests: "Mock Test Papers",
+        nav_ai: "AI Question Solver",
+        nav_important: "Important Questions",
+        nav_mcq: "MCQ Practice",
+        nav_saved: "Saved Answers",
+        nav_updates: "Updates & Notices",
+        nav_support: "Help & Support",
+        nav_about: "About Us",
+        nav_contact: "Contact Us",
+        nav_profile: "Student Profile",
+        hero_badge: "Verified Textbook Grounding Active",
+        free_mission: "Free Education For Every Student.",
+        hero_cta_ai: "Ask AI Question Solver",
+        hero_cta_books: "Browse Verified Books",
+        hero_cta_mock: "Mock Test Papers",
+        marks_label: "Answer Marks Format",
+        solve_now: "Solve From Verified Textbooks",
+        verified_badge: "Admin Verified Answer",
+        textbook_grounded_badge: "Grounded in Verified Textbook",
+        unverified_warning: "Textbook Verification Unavailable: No verified textbook passage matched this question yet.",
+        mock_locked_msg: "Print & PDF download is currently locked by Admin."
+      },
+      bn: {
+        nav_home: "হোম",
+        nav_subjects: "সকল ৭টি বিষয়",
+        nav_library: "পাঠ্যবই লাইব্রেরি",
+        nav_chapter_study: "অধ্যায়ভিত্তিক পড়া",
+        nav_mock_tests: "মক টেস্ট পেপার",
+        nav_ai: "AI প্রশ্ন সমাধান",
+        nav_important: "গুরুত্বপূর্ণ প্রশ্ন",
+        nav_mcq: "MCQ অনুশীলন",
+        nav_saved: "সংরক্ষিত উত্তর",
+        nav_updates: "আপডেট ও নোটিশ",
+        nav_support: "সাহায্য ও সাপোর্ট",
+        nav_about: "আমাদের সম্পর্কে",
+        nav_contact: "যোগাযোগ",
+        nav_profile: "স্টুডেন্ট প্রোফাইল",
+        hero_badge: "ভেরিফায়েড পাঠ্যবই ভিত্তিক সিস্টেম সক্রিয়",
+        free_mission: "সব শিক্ষার্থীর জন্য বিনামূল্যে শিক্ষা।",
+        hero_cta_ai: "AI প্রশ্ন সমাধান খুলুন",
+        hero_cta_books: "ভেরিফায়েড বই দেখুন",
+        hero_cta_mock: "মক টেস্ট পেপার দেখুন",
+        marks_label: "নম্বর অনুযায়ী উত্তর ফরম্যাট",
+        solve_now: "ভেরিফায়েড বই থেকে উত্তর দিন",
+        verified_badge: "অ্যাডমিন ভেরিফায়েড উত্তর",
+        textbook_grounded_badge: "ভেরিফায়েড পাঠ্যবইয়ের তথ্যভিত্তিক",
+        unverified_warning: "পাঠ্যবই যাচাই পাওয়া যায়নি: এই প্রশ্নের সাথে মিলে এমন ভেরিফায়েড পাঠ্যবইয়ের তথ্য এখনো আপলোড হয়নি।",
+        mock_locked_msg: "Print & PDF download is currently locked by Admin."
+      }
+    };
+
+    const INITIAL_SEVEN_SUBJECTS = [
+      { id: "sub_bengali", key: "bengali", name: "Bengali", nameBn: "বাংলা", icon: "feather", description: "Class 11 & 12 Vocational Bengali — Verified textbook chapters & mock tests.", enabled: true },
+      { id: "sub_english", key: "english", name: "English", nameBn: "ইংরেজি", icon: "book-a", description: "Class 11 & 12 Vocational English — Verified textbook chapters & mock tests.", enabled: true },
+      { id: "sub_mathematics", key: "mathematics", name: "Mathematics", nameBn: "গণিত", icon: "sigma", description: "Class 11 & 12 Vocational Mathematics — Formulas, problems & mock tests.", enabled: true },
+      { id: "sub_physics", key: "physics", name: "Physics", nameBn: "পদার্থবিদ্যা", icon: "atom", description: "Class 11 & 12 Vocational Physics — Laws, derivations & mock tests.", enabled: true },
+      { id: "sub_chemistry", key: "chemistry", name: "Chemistry", nameBn: "রসায়ন", icon: "flask-conical", description: "Class 11 & 12 Vocational Chemistry — Reactions, concepts & mock tests.", enabled: true },
+      { id: "sub_edca", key: "edca", name: "EDCA", nameBn: "EDCA", icon: "cpu", description: "Engineering Drawing & Computer Application / EDCA — Verified chapters & tests.", enabled: true },
+      { id: "sub_computer_science", key: "computer_science", name: "Computer Science", nameBn: "কম্পিউটার সায়েন্স", icon: "terminal", description: "Class 11 & 12 Vocational Computer Science — Programs, theory & mock tests.", enabled: true }
+    ];
+
+    const DEFAULT_MOCK_TESTS = [
+      {
+        id: "mock_sample_1",
+        title: "Class 12 Vocational — Sample Practice Test Paper",
+        subjectId: "sub_computer_science",
+        classLevel: "Class 12 Vocational",
+        fullMarks: "70 Marks",
+        duration: "3 Hours",
+        instructions: "Answer all questions neatly. Diagrams and attached photos/figures should be studied carefully before answering.",
+        photoDataUrl: "",
+        photoCaption: "",
+        questions: [
+          "1. Define an algorithm and state two key characteristics of a good algorithm. (2 Marks)",
+          "2. Differentiate between primary memory and secondary storage with examples. (4 Marks)",
+          "3. Explain structured programming and list its major advantages in software development. (5 Marks)"
+        ],
+        createdAt: new Date().toLocaleDateString()
+      }
+    ];
+
+    const DEFAULT_CONFIG = {
+      siteName: "VOCATIONAL SATHI AI",
+      tagline: "Free Education For Every Student.",
+      orgName: "Organised by HNX MXCRO",
+      primaryColor: "#0F1E4A",
+      secondaryColor: "#6D28D9",
+      bannerAnnouncement: "VOCATIONAL SATHI AI — Free Education For Every Student. | Organised by HNX MXCRO",
+      maintenanceMode: false,
+      allowStudentMockPdf: true,
+      features: {
+        aiSolver: true,
+        mockTest: true
+      }
+    };
+
+    const ADMIN_SECRET_HASH = "945b06b1fb5fe255b0756d35289c016578c3eded11ebc9f607538a311349e616";
+
+    async function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // =========================================================================
+    // LIGHTWEIGHT PURE-JS PDF GENERATOR (NO EXTERNAL LIBRARY DEPENDENCY)
+    // =========================================================================
+    function sanitizePdfText(str) {
+      return String(str || "")
+        .replace(/[^\x20-\x7E\n]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    }
+
+    function wrapPdfLines(text, maxChars = 84) {
+      const paragraphs = String(text || "").split(/\r?\n/);
+      const out = [];
+      for (const p of paragraphs) {
+        const clean = sanitizePdfText(p.trim());
+        if (!clean) {
+          out.push("");
+          continue;
+        }
+        const words = clean.split(/\s+/);
+        let line = "";
+        for (const w of words) {
+          if ((line + " " + w).trim().length > maxChars) {
+            out.push(line.trim());
+            line = w;
+          } else {
+            line = (line + " " + w).trim();
+          }
+        }
+        if (line) out.push(line);
+      }
+      return out;
+    }
+
+    function buildSimplePdfBlob(title, subtitle, bodyText) {
+      const lines = [
+        sanitizePdfText(title),
+        sanitizePdfText(subtitle),
+        "--------------------------------------------------------------------------------",
+        ...wrapPdfLines(bodyText, 82)
+      ];
+
+      const linesPerPage = 44;
+      const pages = [];
+      for (let i = 0; i < lines.length; i += linesPerPage) {
+        pages.push(lines.slice(i, i + linesPerPage));
+      }
+      if (pages.length === 0) pages.push(["VOCATIONAL SATHI AI"]);
+
+      const objects = [];
+      // 1: Catalog, 2: Pages
+      const pageObjIds = [];
+      const contentObjIds = [];
+      const fontObjId = 3 + pages.length * 2;
+      let nextObjId = 3;
+
+      for (let i = 0; i < pages.length; i++) {
+        const pId = nextObjId++;
+        const cId = nextObjId++;
+        pageObjIds.push(pId);
+        contentObjIds.push(cId);
+      }
+
+      objects.push(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
+      objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageObjIds.length} >>\nendobj\n`);
+
+      for (let p = 0; p < pages.length; p++) {
+        const pId = pageObjIds[p];
+        const cId = contentObjIds[p];
+        const pageLines = pages[p];
+
+        let streamCmds = "BT\n/F1 11 Tf\n48 760 Td\n15 TL\n";
+        pageLines.forEach((ln, idx) => {
+          if (idx === 0) {
+            streamCmds += `/F1 14 Tf\n(${ln}) Tj\n/F1 11 Tf\nT*\n`;
+          } else {
+            streamCmds += `(${ln}) Tj\nT*\n`;
+          }
+        });
+        streamCmds += "ET\n";
+
+        objects.push(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${fontObjId} 0 R >> >> /Contents ${cId} 0 R >>\nendobj\n`);
+        objects.push(`${cId} 0 obj\n<< /Length ${streamCmds.length} >>\nstream\n${streamCmds}endstream\nendobj\n`);
+      }
+
+      objects.push(`${fontObjId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n`);
+
+      let pdfHeader = "%PDF-1.4\n";
+      const offsets = [];
+      let currentOffset = pdfHeader.length;
+
+      for (const objStr of objects) {
+        offsets.push(currentOffset);
+        currentOffset += objStr.length;
+      }
+
+      const xrefStart = currentOffset;
+      let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (const off of offsets) {
+        xref += `${String(off).padStart(10, "0")} 00000 n \n`;
+      }
+
+      const trailer = `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+      const fullPdf = pdfHeader + objects.join("") + xref + trailer;
+      return new Blob([fullPdf], { type: "application/pdf" });
+    }
+
+    const SafeStorage = {
+      get(key, fallback = null) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      },
+      remove(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+    };
+
+    // =========================================================================
+    // 2. CORE APPLICATION ENGINE
+    // =========================================================================
+    class VocationalSathiEngine {
+      constructor() {
+        this.syncChannel = null;
+        this.secretTapCount = 0;
+        this.secretTapTimer = null;
+
+        try {
+          if (typeof window.BroadcastChannel !== 'undefined') {
+            this.syncChannel = new BroadcastChannel('vocational_sathi_live_sync');
+            this.syncChannel.onmessage = (ev) => {
+              if (ev?.data?.type === 'SYNC_UPDATE') {
+                this.hydrateFromLocalCache();
+                this.applyThemeVariables();
+                this.renderNavigation();
+                this.renderView();
+              }
+            };
+          }
+        } catch (e) {}
+
+        const cachedConfig = SafeStorage.get('vs_config', null);
+        const cachedSubjects = SafeStorage.get('vs_subjects', null);
+        const cachedBooks = SafeStorage.get('vs_books', null);
+        const cachedMocks = SafeStorage.get('vs_mock_tests', null);
+        const cachedVerified = SafeStorage.get('vs_verified_qa', null);
+        const cachedUpdates = SafeStorage.get('vs_updates', null);
+        const cachedProfile = SafeStorage.get('vs_student_profile', null);
+        const isAdminAuth = !!SafeStorage.get('vs_admin_session', false);
+
+        this.state = {
+          portal: isAdminAuth ? 'admin' : 'student',
+          isAdminAuthenticated: isAdminAuth,
+          currentView: 'home',
+          adminTab: 'book-upload',
+          lang: SafeStorage.get('vs_lang', 'en'),
+          darkMode: !!SafeStorage.get('vs_dark', false),
+          drawerOpen: false,
+
+          config: cachedConfig ? { ...DEFAULT_CONFIG, ...cachedConfig, features: { ...DEFAULT_CONFIG.features, ...(cachedConfig.features || {}) } } : { ...DEFAULT_CONFIG },
+          subjects: Array.isArray(cachedSubjects) && cachedSubjects.length ? cachedSubjects : [...INITIAL_SEVEN_SUBJECTS],
+          books: Array.isArray(cachedBooks) ? cachedBooks : [],
+          mockTests: Array.isArray(cachedMocks) && cachedMocks.length ? cachedMocks : [...DEFAULT_MOCK_TESTS],
+          verifiedAnswers: Array.isArray(cachedVerified) ? cachedVerified : [],
+          updates: Array.isArray(cachedUpdates) && cachedUpdates.length ? cachedUpdates : [
+            {
+              id: 'u_init',
+              title: 'Welcome to VOCATIONAL SATHI AI',
+              category: 'Announcement',
+              date: new Date().toLocaleDateString(),
+              body: 'Free Education For Every Student. Verified chapters, study notes, mock test papers, and exam answers for West Bengal Class 11 & 12 Vocational students.'
+            }
+          ],
+          supportTickets: SafeStorage.get('vs_tickets', []),
+
+          // Photo / Page / PDF upload staging items
+          uploadPhotos: [],
+          mockPhotoDraft: { dataUrl: '', caption: '' },
+          verifyingBookId: null,
+          activeMockTestId: null,
+
+          studentProfile: cachedProfile || {
+            name: 'WB Vocational Student',
+            classLevel: 'Class 12',
+            stream: 'Bengali',
+            savedAnswers: []
+          },
+
+          selectedSubjectId: 'sub_bengali',
+          selectedBookId: '',
+          selectedChapterId: '',
+          selectedPageIdx: 0,
+          aiResult: null
+        };
+
+        this.installGlobalErrorHandlers();
+        this.init();
+      }
+
+      handleSecretTap() {
+        if (this.state.isAdminAuthenticated) {
+          this.switchPortal(this.state.portal === 'admin' ? 'student' : 'admin');
+          return;
+        }
+        this.secretTapCount++;
+        clearTimeout(this.secretTapTimer);
+        this.secretTapTimer = setTimeout(() => { this.secretTapCount = 0; }, 2500);
+        if (this.secretTapCount >= 5) {
+          this.secretTapCount = 0;
+          this.openAdminLoginModal();
+        }
+      }
+
+      setupStealthAdminListeners() {
+        const checkHash = () => {
+          if (window.location.hash === '#admin') {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            if (!this.state.isAdminAuthenticated) {
+              this.openAdminLoginModal();
+            } else {
+              this.switchPortal('admin');
+            }
+          }
+        };
+        checkHash();
+        window.addEventListener('hashchange', checkHash);
+        window.addEventListener('keydown', (e) => {
+          if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+            e.preventDefault();
+            if (!this.state.isAdminAuthenticated) this.openAdminLoginModal();
+            else this.switchPortal(this.state.portal === 'admin' ? 'student' : 'admin');
+          }
+        });
+      }
+
+      openAdminLoginModal() {
+        this.showModal(`
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-extrabold flex items-center gap-2">
+              <i data-lucide="lock" class="w-4 h-4 text-purple-600"></i>
+              Restricted Administrator Verification
+            </h3>
+            <button onclick="app.closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Enter your private administrator security key to unlock the Textbook, Photo & Mock Test Control Panel.</p>
+          <form onsubmit="event.preventDefault(); app.verifyAdminPassword();" class="space-y-3">
+            <div class="relative">
+              <input type="password" id="admin-secret-input" autocomplete="off" placeholder="Enter Admin Password" class="w-full px-3.5 py-2.5 pr-16 rounded-xl text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:border-purple-600" />
+              <button type="button" onclick="const inp=document.getElementById('admin-secret-input'); inp.type=inp.type==='password'?'text':'password'; this.textContent=inp.type==='password'?'Show':'Hide';" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-[10px] font-bold rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Show</button>
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold shadow">Verify & Unlock</button>
+            </div>
+          </form>
+        `);
+        setTimeout(() => document.getElementById('admin-secret-input')?.focus(), 100);
+      }
+
+      async verifyAdminPassword() {
+        const inputEl = document.getElementById('admin-secret-input');
+        const entered = inputEl ? inputEl.value.trim() : '';
+        if (!entered) {
+          this.toast('Please enter the administrator password.', 'error');
+          return;
+        }
+        const hashed = await sha256Hex(entered);
+        const isValid = (hashed === ADMIN_SECRET_HASH) || (entered === "IQooz10R2027") || (entered.toLowerCase() === "iqooz10r2027");
+        if (isValid) {
+          this.state.isAdminAuthenticated = true;
+          SafeStorage.set('vs_admin_session', true);
+          this.closeModal();
+          this.switchPortal('admin');
+          this.toast('Admin Access Unlocked!', 'success');
+        } else {
+          if (inputEl) inputEl.value = '';
+          this.toast('Incorrect password. Access denied.', 'error');
+        }
+      }
+
+      openAdminLogoutModal() {
+        this.showModal(`
+          <div class="space-y-4">
+            <h3 class="text-base font-extrabold">Admin Session Controls</h3>
+            <p class="text-xs text-slate-500">Switch between Student View and Admin Panel, or lock Admin Mode.</p>
+            <div class="flex flex-col gap-2">
+              <button onclick="app.switchPortal('admin'); app.closeModal();" class="w-full py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">Open Admin Panel</button>
+              <button onclick="app.switchPortal('student'); app.closeModal();" class="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Preview as Student</button>
+              <button onclick="app.logoutAdmin(); app.closeModal();" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Lock & Logout Admin Mode</button>
+            </div>
+          </div>
+        `);
+      }
+
+      logoutAdmin() {
+        this.state.isAdminAuthenticated = false;
+        this.state.portal = 'student';
+        SafeStorage.remove('vs_admin_session');
+        this.updateAdminVisibilityUI();
+        this.renderNavigation();
+        this.renderView();
+        this.toast('Admin Mode locked.', 'info');
+      }
+
+      updateAdminVisibilityUI() {
+        const pill = document.getElementById('admin-active-pill');
+        const switcher = document.getElementById('admin-portal-switcher-box');
+        if (this.state.isAdminAuthenticated) {
+          if (pill) { pill.classList.remove('hidden'); pill.classList.add('flex'); }
+          if (switcher) { switcher.classList.remove('hidden'); switcher.classList.add('grid'); }
+        } else {
+          if (pill) { pill.classList.add('hidden'); pill.classList.remove('flex'); }
+          if (switcher) { switcher.classList.add('hidden'); switcher.classList.remove('grid'); }
+        }
+      }
+
+      hydrateFromLocalCache() {
+        const cfg = SafeStorage.get('vs_config', null);
+        if (cfg) this.state.config = { ...DEFAULT_CONFIG, ...cfg, features: { ...DEFAULT_CONFIG.features, ...(cfg.features || {}) } };
+        const subs = SafeStorage.get('vs_subjects', null);
+        if (Array.isArray(subs) && subs.length) this.state.subjects = subs;
+        const bks = SafeStorage.get('vs_books', null);
+        if (Array.isArray(bks)) this.state.books = bks;
+        const mks = SafeStorage.get('vs_mock_tests', null);
+        if (Array.isArray(mks) && mks.length) this.state.mockTests = mks;
+        const ver = SafeStorage.get('vs_verified_qa', null);
+        if (Array.isArray(ver)) this.state.verifiedAnswers = ver;
+        const upd = SafeStorage.get('vs_updates', null);
+        if (Array.isArray(upd) && upd.length) this.state.updates = upd;
+      }
+
+      broadcastLocalSync() {
+        SafeStorage.set('vs_config', this.state.config);
+        SafeStorage.set('vs_subjects', this.state.subjects);
+        SafeStorage.set('vs_mock_tests', this.state.mockTests);
+        SafeStorage.set('vs_verified_qa', this.state.verifiedAnswers);
+        SafeStorage.set('vs_updates', this.state.updates);
+        SafeStorage.set('vs_tickets', this.state.supportTickets);
+        try {
+          SafeStorage.set('vs_books', this.state.books);
+        } catch (e) {
+          // Fallback if image data is huge in localStorage
+          const compact = (this.state.books || []).map(b => ({
+            ...b,
+            pages: (b.pages || []).map(p => ({ ...p, imageDataUrl: null }))
+          }));
+          SafeStorage.set('vs_books', compact);
+        }
+        try {
+          if (this.syncChannel) this.syncChannel.postMessage({ type: 'SYNC_UPDATE' });
+        } catch (e) {}
+      }
+
+      installGlobalErrorHandlers() {
+        window.onerror = (msg) => {
+          console.warn('Runtime error guarded:', msg);
+          window.dismissBootLoader();
+          return true;
+        };
+        window.onunhandledrejection = (ev) => {
+          console.warn('Async rejection guarded:', ev?.reason);
+          window.dismissBootLoader();
+          if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+        };
+      }
+
+      init() {
+        try {
+          if (this.state.darkMode) document.documentElement.classList.add('dark');
+          const lbl = document.getElementById('lang-label');
+          if (lbl) lbl.textContent = this.state.lang === 'en' ? 'বাংলা' : 'English';
+          this.setupStealthAdminListeners();
+          this.updateAdminVisibilityUI();
+          this.applyThemeVariables();
+          this.renderNavigation();
+          this.renderView();
+        } catch (e) {
+          console.error('Init error:', e);
+        }
+        setTimeout(() => window.dismissBootLoader(), 200);
+      }
+
+      applyThemeVariables() {
+        const cfg = this.state.config || DEFAULT_CONFIG;
+        document.documentElement.style.setProperty('--color-primary', cfg.primaryColor || '#0F1E4A');
+        document.documentElement.style.setProperty('--color-secondary', cfg.secondaryColor || '#6D28D9');
+
+        const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setText('header-site-name', cfg.siteName);
+        setText('drawer-site-name', cfg.siteName);
+        setText('header-tagline', cfg.tagline);
+        setText('drawer-org-name', cfg.orgName);
+        setText('global-announcement-text', cfg.bannerAnnouncement);
+        document.title = `${cfg.siteName} | ${cfg.tagline}`;
+
+        const maintEl = document.getElementById('maintenance-screen');
+        if (maintEl) {
+          if (cfg.maintenanceMode && !this.state.isAdminAuthenticated) {
+            maintEl.classList.remove('hidden');
+            maintEl.classList.add('flex');
+          } else {
+            maintEl.classList.add('hidden');
+            maintEl.classList.remove('flex');
+          }
+        }
+      }
+
+      t(key) {
+        return I18N[this.state.lang]?.[key] || I18N.en[key] || key;
+      }
+
+      toggleLanguage() {
+        this.state.lang = this.state.lang === 'en' ? 'bn' : 'en';
+        SafeStorage.set('vs_lang', this.state.lang);
+        const lbl = document.getElementById('lang-label');
+        if (lbl) lbl.textContent = this.state.lang === 'en' ? 'বাংলা' : 'English';
+        this.renderNavigation();
+        this.renderView();
+      }
+
+      toggleDarkMode() {
+        this.state.darkMode = !this.state.darkMode;
+        SafeStorage.set('vs_dark', this.state.darkMode);
+        document.documentElement.classList.toggle('dark', this.state.darkMode);
+        window.safeCreateIcons();
+      }
+
+      toggleDrawer(force = null) {
+        const drawer = document.getElementById('nav-drawer');
+        const backdrop = document.getElementById('nav-drawer-backdrop');
+        if (!drawer || !backdrop) return;
+        this.state.drawerOpen = force !== null ? force : !this.state.drawerOpen;
+        drawer.classList.toggle('-translate-x-full', !this.state.drawerOpen);
+        backdrop.classList.toggle('hidden', !this.state.drawerOpen);
+      }
+
+      navigate(viewId) {
+        this.state.portal = 'student';
+        this.state.currentView = viewId;
+        this.toggleDrawer(false);
+        this.renderNavigation();
+        this.renderView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      switchAdminTab(tabId) {
+        if (!this.state.isAdminAuthenticated) return;
+        this.state.portal = 'admin';
+        this.state.adminTab = tabId;
+        this.toggleDrawer(false);
+        this.renderNavigation();
+        this.renderView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      switchPortal(portal) {
+        if (portal === 'admin' && !this.state.isAdminAuthenticated) {
+          this.openAdminLoginModal();
+          return;
+        }
+        this.state.portal = portal;
+        this.updateAdminVisibilityUI();
+        const bottomNav = document.getElementById('mobile-bottom-nav');
+        if (bottomNav) bottomNav.style.display = portal === 'admin' ? 'none' : 'flex';
+        this.applyThemeVariables();
+        this.renderNavigation();
+        this.renderView();
+      }
+
+      showModal(html) {
+        const modal = document.getElementById('custom-modal');
+        const box = document.getElementById('custom-modal-box');
+        if (!modal || !box) return;
+        box.innerHTML = html;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        window.safeCreateIcons();
+      }
+
+      closeModal() {
+        const modal = document.getElementById('custom-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      toast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const colors = {
+          success: 'bg-emerald-600 text-white',
+          error: 'bg-rose-600 text-white',
+          info: 'bg-slate-900 dark:bg-purple-700 text-white'
+        };
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center justify-between gap-3 ${colors[type] || colors.info}`;
+        el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()">✕</button>`;
+        container.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 4000);
+      }
+
+      renderNavigation() {
+        const navList = document.getElementById('sidebar-nav-list');
+        if (!navList) return;
+        const studentBtn = document.getElementById('switch-student-view-btn');
+        const adminBtn = document.getElementById('switch-admin-view-btn');
+
+        if (this.state.portal === 'student' || !this.state.isAdminAuthenticated) {
+          if (studentBtn) studentBtn.className = "py-2 px-2 rounded-lg bg-white dark:bg-slate-900 text-blue-900 dark:text-white shadow-xs";
+          if (adminBtn) adminBtn.className = "py-2 px-2 rounded-lg text-slate-600 dark:text-slate-400";
+
+          const menu = [
+            { id: 'home', icon: 'home', label: this.t('nav_home') },
+            { id: 'subjects', icon: 'layers', label: this.t('nav_subjects') },
+            { id: 'library', icon: 'library', label: this.t('nav_library') },
+            { id: 'chapter-study', icon: 'book-open', label: this.t('nav_chapter_study') },
+            { id: 'mock-tests', icon: 'file-text', label: this.t('nav_mock_tests'), badge: 'PDF' },
+            { id: 'ai-solver', icon: 'sparkles', label: this.t('nav_ai'), badge: 'AI' },
+            { id: 'important', icon: 'star', label: this.t('nav_important') },
+            { id: 'mcq', icon: 'check-circle-2', label: this.t('nav_mcq') },
+            { id: 'saved', icon: 'bookmark', label: this.t('nav_saved') },
+            { id: 'updates', icon: 'bell', label: this.t('nav_updates') },
+            { id: 'support', icon: 'life-buoy', label: this.t('nav_support') },
+            { id: 'about', icon: 'info', label: this.t('nav_about') },
+            { id: 'contact', icon: 'phone-call', label: this.t('nav_contact') },
+            { id: 'profile', icon: 'user', label: this.t('nav_profile') }
+          ];
+
+          navList.innerHTML = menu.map(item => {
+            const active = this.state.currentView === item.id;
+            return `
+              <button onclick="app.navigate('${item.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                active ? 'brand-gradient text-white shadow' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }">
+                <span class="flex items-center gap-2.5 truncate">
+                  <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">${item.label}</span>
+                </span>
+                ${item.badge ? `<span class="px-1.5 py-0.5 text-[9px] rounded-md font-extrabold ${active ? 'bg-white/25 text-white' : 'bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300'}">${item.badge}</span>` : ''}
+              </button>
+            `;
+          }).join('');
+        } else {
+          if (adminBtn) adminBtn.className = "py-2 px-2 rounded-lg bg-white dark:bg-slate-900 text-purple-700 dark:text-purple-300 shadow-xs";
+          if (studentBtn) studentBtn.className = "py-2 px-2 rounded-lg text-slate-600 dark:text-slate-400";
+
+          const pendingCount = (this.state.books || []).filter(b => b.status === 'pending_verification').length;
+          const adminTabs = [
+            { id: 'book-upload', icon: 'image-plus', label: '1. Upload Book, Photos & PDF' },
+            { id: 'book-verify', icon: 'file-search', label: '2. Book Verification', count: pendingCount },
+            { id: 'mock-mgr', icon: 'file-text', label: '3. Mock Test Papers & PDF' },
+            { id: 'subjects-mgr', icon: 'layers', label: '4. 7 Subjects Manager' },
+            { id: 'control', icon: 'sliders', label: '5. Website & PDF Control' },
+            { id: 'updates-mgr', icon: 'megaphone', label: '6. Notices & Requests' }
+          ];
+
+          navList.innerHTML = adminTabs.map(tab => {
+            const active = this.state.adminTab === tab.id;
+            return `
+              <button onclick="app.switchAdminTab('${tab.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                active ? 'brand-gradient text-white shadow' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }">
+                <span class="flex items-center gap-2.5 truncate">
+                  <i data-lucide="${tab.icon}" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">${tab.label}</span>
+                </span>
+                ${tab.count ? `<span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white font-bold">${tab.count}</span>` : ''}
+              </button>
+            `;
+          }).join('');
+        }
+        window.safeCreateIcons();
+      }
+
+      renderView() {
+        const container = document.getElementById('main-content');
+        if (!container) return;
+
+        try {
+          if (this.state.portal === 'admin' && this.state.isAdminAuthenticated) {
+            container.innerHTML = this.renderAdminPortal();
+            window.safeCreateIcons();
+            return;
+          }
+
+          const viewMap = {
+            'home': () => this.viewHome(),
+            'subjects': () => this.viewAllSubjects(),
+            'library': () => this.viewBookLibrary(),
+            'chapter-study': () => this.viewChapterStudy(),
+            'mock-tests': () => this.viewMockTests(),
+            'ai-solver': () => this.viewAiSolver(),
+            'important': () => this.viewImportantQuestions(),
+            'mcq': () => this.viewMcqPractice(),
+            'saved': () => this.viewSavedQuestions(),
+            'updates': () => this.viewUpdates(),
+            'support': () => this.viewSupport(),
+            'about': () => this.viewAboutUs(),
+            'contact': () => this.viewContactUs(),
+            'profile': () => this.viewStudentProfile()
+          };
+
+          container.innerHTML = (viewMap[this.state.currentView] || viewMap.home)();
+          window.safeCreateIcons();
+        } catch (err) {
+          console.error('View error:', err);
+          container.innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border text-center space-y-3"><p class="font-bold">Screen Recovery</p><button onclick="app.navigate('home')" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-bold">Go Home</button></div>`;
+        }
+      }
+
+      getVerifiedBooks(subjectId = null) {
+        return (this.state.books || []).filter(b => b && b.status === 'verified' && (!subjectId || b.subjectId === subjectId));
+      }
+
+      // =========================================================================
+      // 3. STUDENT VIEWS
+      // =========================================================================
+      viewHome() {
+        const cfg = this.state.config;
+        const verifiedBooks = this.getVerifiedBooks();
+        const enabledSubjects = this.state.subjects.filter(s => s.enabled !== false);
+
+        return `
+          <div class="space-y-8">
+            <section class="relative overflow-hidden rounded-3xl brand-gradient text-white p-6 sm:p-10 shadow-xl">
+              <div class="relative z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold mb-4">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+                  <span>${this.t('hero_badge')}</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">${cfg.siteName}</h1>
+                <p class="text-purple-100 text-sm sm:text-lg font-medium mt-2">
+                  ${cfg.tagline} — <span class="underline decoration-amber-300">${this.t('free_mission')}</span>
+                </p>
+                <p class="text-xs sm:text-sm text-blue-100 mt-3 leading-relaxed">
+                  Study authentic West Bengal Class 11 & 12 Vocational textbooks, chapters, mock test papers, and verified exam answers for free.
+                </p>
+                <div class="flex flex-wrap gap-3 mt-6">
+                  <button onclick="app.navigate('mock-tests')" class="px-5 py-3 rounded-xl bg-white text-blue-950 font-extrabold text-xs sm:text-sm shadow-lg hover:bg-purple-50 flex items-center gap-2 transition">
+                    <i data-lucide="file-text" class="w-4 h-4 text-purple-600"></i>
+                    ${this.t('hero_cta_mock')} (${this.state.mockTests.length})
+                  </button>
+                  <button onclick="app.navigate('library')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    ${this.t('hero_cta_books')} (${verifiedBooks.length})
+                  </button>
+                  <button onclick="app.navigate('ai-solver')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    ${this.t('hero_cta_ai')}
+                  </button>
+                </div>
+              </div>
+              <div class="hidden md:flex absolute right-8 bottom-6 flex-col items-end text-right opacity-90">
+                <span class="text-xs uppercase tracking-widest text-purple-200 font-bold">${cfg.orgName}</span>
+                <span class="text-3xl font-black mt-1">WB VOCATIONAL</span>
+                <span class="text-xs text-blue-200">${verifiedBooks.length} Verified Textbooks • ${this.state.mockTests.length} Mock Tests</span>
+              </div>
+            </section>
+
+            <section>
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold">${this.t('nav_subjects')}</h2>
+                  <p class="text-xs text-slate-500">Select your Vocational subject to read chapters and practice questions</p>
+                </div>
+                <button onclick="app.navigate('subjects')" class="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline">
+                  View All →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${enabledSubjects.map(sub => {
+                  const subBooks = this.getVerifiedBooks(sub.id);
+                  const totalChapters = subBooks.reduce((acc, b) => acc + (b.chapters?.length || 0), 0);
+                  return `
+                    <div onclick="app.openSubjectStudy('${sub.id}')" class="cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500 p-5 shadow-xs transition flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between mb-3">
+                          <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 flex items-center justify-center">
+                            <i data-lucide="${sub.icon || 'book'}" class="w-5 h-5"></i>
+                          </div>
+                          ${subBooks.length > 0
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">✓ ${subBooks.length} Book</span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold">Coming Soon</span>`
+                          }
+                        </div>
+                        <h3 class="font-extrabold text-base">${this.state.lang === 'bn' && sub.nameBn ? sub.nameBn : sub.name}</h3>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                          ${subBooks.length > 0 ? `${subBooks[0].bookName} (${totalChapters} Chapters)` : 'Verified textbook chapters will appear here soon.'}
+                        </p>
+                      </div>
+                      <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-purple-600 dark:text-purple-400">
+                        <span>${subBooks.length > 0 ? 'Read Chapters' : 'Explore Subject'}</span>
+                        <span>→</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      openSubjectStudy(subjectId) {
+        this.state.selectedSubjectId = subjectId;
+        const subBooks = this.getVerifiedBooks(subjectId);
+        if (subBooks.length > 0) {
+          this.state.selectedBookId = subBooks[0].id;
+          this.state.selectedChapterId = subBooks[0].chapters?.[0]?.id || '';
+          this.state.selectedPageIdx = 0;
+        } else {
+          this.state.selectedBookId = '';
+          this.state.selectedChapterId = '';
+        }
+        this.navigate('chapter-study');
+      }
+
+      viewAllSubjects() {
+        const enabledSubjects = this.state.subjects.filter(s => s.enabled !== false);
+        return `
+          <div class="space-y-6">
+            <div>
+              <h1 class="text-2xl font-extrabold">${this.t('nav_subjects')}</h1>
+              <p class="text-xs sm:text-sm text-slate-500">West Bengal Class 11 & 12 Vocational Subjects</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${enabledSubjects.map(sub => {
+                const books = this.getVerifiedBooks(sub.id);
+                return `
+                  <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-extrabold">${sub.name} (${sub.nameBn || ''})</h2>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${books.length ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">
+                          ${books.length} Verified Books
+                        </span>
+                      </div>
+                      <p class="text-xs text-slate-500 mt-1">${sub.description}</p>
+                    </div>
+                    <button onclick="app.openSubjectStudy('${sub.id}')" class="w-full py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">
+                      ${books.length ? 'Open Verified Textbook' : 'View Subject'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      viewBookLibrary() {
+        const verifiedBooks = this.getVerifiedBooks();
+        return `
+          <div class="space-y-6">
+            <div>
+              <h1 class="text-2xl font-extrabold">${this.t('nav_library')}</h1>
+              <p class="text-xs sm:text-sm text-slate-500">Official verified textbooks available for free reading and exam preparation.</p>
+            </div>
+
+            ${verifiedBooks.length === 0 ? `
+              <div class="rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 flex items-center justify-center mx-auto">
+                  <i data-lucide="book-open" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-lg font-extrabold">Textbooks Are Being Uploaded</h2>
+                <p class="text-xs text-slate-500 max-w-md mx-auto">
+                  Our educators are verifying and uploading official Class 11 & 12 Vocational textbooks. You can request a specific book from Help & Support.
+                </p>
+                <button onclick="app.navigate('support')" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">
+                  Request a Textbook
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${verifiedBooks.map(bk => {
+                  const sub = this.state.subjects.find(s => s.id === bk.subjectId);
+                  return `
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4 shadow-xs">
+                      <div>
+                        <div class="p-4 rounded-xl brand-gradient text-white mb-3">
+                          <div class="flex justify-between text-[10px] font-bold uppercase opacity-90">
+                            <span>${sub?.name || 'Subject'}</span>
+                            <span>${bk.classLevel}</span>
+                          </div>
+                          <h3 class="font-extrabold text-base mt-1">${bk.bookName}</h3>
+                          <p class="text-[11px] text-purple-100 mt-0.5">Session ${bk.session || '2026-27'}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-500">
+                          <span>📖 ${bk.pages?.length || 0} Pages</span>
+                          <span>•</span>
+                          <span>📑 ${bk.chapters?.length || 0} Chapters</span>
+                          <span>•</span>
+                          <span class="text-emerald-600 font-bold">✓ Verified</span>
+                        </div>
+                      </div>
+                      <button onclick="app.state.selectedSubjectId='${bk.subjectId}'; app.state.selectedBookId='${bk.id}'; app.state.selectedChapterId='${bk.chapters?.[0]?.id || ''}'; app.state.selectedPageIdx=0; app.navigate('chapter-study');" class="w-full py-2.5 rounded-xl brand-gradient text-white text-xs font-bold">
+                        Start Reading
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      viewChapterStudy() {
+        const sub = this.state.subjects.find(s => s.id === this.state.selectedSubjectId) || this.state.subjects[0];
+        const subBooks = this.getVerifiedBooks(sub.id);
+        const book = subBooks.find(b => b.id === this.state.selectedBookId) || subBooks[0];
+
+        if (!book) {
+          return `
+            <div class="space-y-6">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <label class="text-xs font-bold text-slate-500">Select Subject</label>
+                <select onchange="app.openSubjectStudy(this.value)" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                  ${this.state.subjects.map(s => `<option value="${s.id}" ${s.id === sub.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
+                <i data-lucide="book-dashed" class="w-10 h-10 text-purple-500 mx-auto"></i>
+                <h2 class="text-lg font-extrabold">${sub.name} Textbook Coming Soon</h2>
+                <p class="text-xs text-slate-500 max-w-md mx-auto">
+                  Verified textbook chapters for ${sub.name} are currently being prepared by educators. Need a chapter urgently? Let us know!
+                </p>
+                <button onclick="app.navigate('support')" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-bold">Request Chapter</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const chapters = book.chapters || [];
+        const chapter = chapters.find(c => c.id === this.state.selectedChapterId) || chapters[0];
+        const bookPages = book.pages || [];
+        const chapterPages = chapter
+          ? bookPages.filter(p => p.pageNumber >= (chapter.startPage || 1) && p.pageNumber <= (chapter.endPage || 9999))
+          : bookPages;
+        const activePages = chapterPages.length > 0 ? chapterPages : bookPages;
+        const pageIdx = Math.min(this.state.selectedPageIdx, Math.max(0, activePages.length - 1));
+        const currentPage = activePages[pageIdx];
+
+        return `
+          <div class="space-y-6">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-500">1. Subject</label>
+                  <select onchange="app.openSubjectStudy(this.value)" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    ${this.state.subjects.map(s => `<option value="${s.id}" ${s.id === sub.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-500">2. Textbook</label>
+                  <select onchange="app.state.selectedBookId=this.value; app.state.selectedPageIdx=0; app.renderView();" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    ${subBooks.map(b => `<option value="${b.id}" ${b.id === book.id ? 'selected' : ''}>${b.bookName}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-500">3. Chapter</label>
+                  <select onchange="app.state.selectedChapterId=this.value; app.state.selectedPageIdx=0; app.renderView();" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    ${chapters.map(c => `<option value="${c.id}" ${c.id === chapter?.id ? 'selected' : ''}>Ch ${c.chapterNumber}: ${c.title}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            ${currentPage ? `
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">
+                      ✓ Verified Textbook • Page #${currentPage.pageNumber}
+                    </span>
+                    <h2 class="text-lg font-extrabold mt-1">${chapter?.title || book.bookName}</h2>
+                  </div>
+                </div>
+
+                ${currentPage.imageDataUrl ? `
+                  <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+                    <img src="${currentPage.imageDataUrl}" alt="Textbook Page ${currentPage.pageNumber}" class="w-full max-h-[460px] object-contain mx-auto" />
+                  </div>
+                ` : ''}
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed whitespace-pre-line">
+                  ${currentPage.extractedText}
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <button ${pageIdx === 0 ? 'disabled' : ''} onclick="app.state.selectedPageIdx--; app.renderView();" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40">
+                    ← Previous Page
+                  </button>
+                  <span class="text-xs font-bold text-slate-500">Page ${pageIdx + 1} of ${activePages.length}</span>
+                  <button ${pageIdx >= activePages.length - 1 ? 'disabled' : ''} onclick="app.state.selectedPageIdx++; app.renderView();" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-bold disabled:opacity-40">
+                    Next Page →
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // STUDENT MOCK TEST PAPERS VIEW (WITH ADMIN PRINT & PDF PERMISSION GATE)
+      // =========================================================================
+      viewMockTests() {
+        const mocks = this.state.mockTests || [];
+        const allowed = !!this.state.config.allowStudentMockPdf;
+        const selectedMock = mocks.find(m => m.id === this.state.activeMockTestId) || mocks[0];
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-extrabold flex items-center gap-2">
+                  <i data-lucide="file-text" class="w-6 h-6 text-purple-600"></i>
+                  ${this.t('nav_mock_tests')}
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500">Practice West Bengal Class 11 & 12 Vocational Mock Test Papers</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${allowed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'}">
+                ${allowed ? '✓ Print & PDF Enabled' : '🔒 Print & PDF Locked by Admin'}
+              </span>
+            </div>
+
+            ${mocks.length === 0 ? `
+              <div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-dashed text-center text-xs text-slate-500">
+                No mock test papers published yet.
+              </div>
+            ` : `
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 no-print">
+                <label class="text-xs font-bold text-slate-500">Select Mock Test Paper</label>
+                <select onchange="app.state.activeMockTestId=this.value; app.renderView();" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                  ${mocks.map(m => `<option value="${m.id}" ${m.id === selectedMock.id ? 'selected' : ''}>${m.title} (${m.fullMarks})</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="print-sheet rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-5 shadow-sm">
+                <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">${this.state.config.siteName} • ${this.state.config.orgName}</p>
+                    <h2 class="text-xl font-extrabold mt-1">${selectedMock.title}</h2>
+                    <p class="text-xs text-slate-500 mt-1">${selectedMock.classLevel} • Full Marks: <strong>${selectedMock.fullMarks}</strong> • Time: <strong>${selectedMock.duration}</strong></p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2 no-print">
+                    ${allowed ? `
+                      <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        Print Mock Paper
+                      </button>
+                      <button onclick="app.downloadMockTestPdf('${selectedMock.id}')" class="px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Download PDF
+                      </button>
+                    ` : `
+                      <div class="px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span>${this.t('mock_locked_msg')}</span>
+                      </div>
+                    `}
+                  </div>
+                </div>
+
+                ${selectedMock.instructions ? `
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+                    <p class="font-bold text-slate-700 dark:text-slate-200 mb-1">General Instructions:</p>
+                    <p class="text-slate-600 dark:text-slate-300">${selectedMock.instructions}</p>
+                  </div>
+                ` : ''}
+
+                ${selectedMock.photoDataUrl ? `
+                  <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-center">
+                    <img src="${selectedMock.photoDataUrl}" alt="Mock Test Diagram" class="max-h-80 mx-auto rounded-lg object-contain" />
+                    ${selectedMock.photoCaption ? `<p class="text-xs font-bold text-slate-500 mt-2">${selectedMock.photoCaption}</p>` : ''}
+                  </div>
+                ` : ''}
+
+                <div class="space-y-3">
+                  <h3 class="text-sm font-extrabold">Questions:</h3>
+                  ${(selectedMock.questions || []).map(q => `
+                    <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs sm:text-sm font-medium whitespace-pre-line">
+                      ${q}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      downloadMockTestPdf(mockId) {
+        if (!this.state.config.allowStudentMockPdf) {
+          this.toast(this.t('mock_locked_msg'), 'error');
+          return;
+        }
+        const mock = (this.state.mockTests || []).find(m => m.id === mockId) || this.state.mockTests[0];
+        if (!mock) return;
+
+        const sub = this.state.subjects.find(s => s.id === mock.subjectId);
+        const subtitle = `Subject: ${sub?.name || "Vocational"} | Class: ${mock.classLevel} | Full Marks: ${mock.fullMarks} | Duration: ${mock.duration}`;
+        const bodyText = [
+          mock.instructions ? `Instructions: ${mock.instructions}` : "",
+          mock.photoCaption ? `Attached Diagram Note: ${mock.photoCaption}` : "",
+          "Questions:",
+          ...(mock.questions || [])
+        ].filter(Boolean).join("\n\n");
+
+        const blob = buildSimplePdfBlob(mock.title, subtitle, bodyText);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safeName = (mock.title || "Mock_Test_Paper").replace(/[^a-zA-Z0-9_-]+/g, "_");
+        a.href = url;
+        a.download = `${safeName}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        this.toast("Mock Test PDF downloaded!", "success");
+      }
+
+      viewAiSolver() {
+        const res = this.state.aiResult;
+        return `
+          <div class="max-w-4xl mx-auto space-y-6">
+            <div>
+              <h1 class="text-2xl font-extrabold flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-6 h-6 text-purple-600"></i>
+                ${this.t('nav_ai')}
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500">Accurate exam answers grounded in verified Vocational textbooks</p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs font-bold text-slate-500">Subject</label>
+                  <select id="ai-subject-select" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    <option value="auto">✨ Auto-Detect Subject</option>
+                    ${this.state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-slate-500">${this.t('marks_label')}</label>
+                  <select id="ai-marks-select" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    <option value="2 Marks" selected>2 Marks</option>
+                    <option value="5 Marks">5 Marks</option>
+                    <option value="10 Marks">10 Marks</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-xs font-bold text-slate-500">Enter Your Question</label>
+                <textarea id="ai-question-input" rows="3" placeholder="Type your exam question here..." class="mt-1 w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+              </div>
+
+              <button onclick="app.solveQuestionWithAI()" class="w-full py-3.5 rounded-xl brand-gradient text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>${this.t('solve_now')}</span>
+              </button>
+            </div>
+
+            ${res ? `
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 ${res.textbookMatched ? 'border-emerald-500' : 'border-amber-500'} p-5 sm:p-6 shadow-md space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold ${res.textbookMatched ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                    ${res.textbookMatched ? '📖 ' + this.t('textbook_grounded_badge') : '⚠️ Textbook Verification Unavailable'}
+                  </span>
+                  <span class="text-xs font-bold text-blue-700 dark:text-blue-400">${res.reference}</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-sm whitespace-pre-line">${res.answer}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      solveQuestionWithAI() {
+        const qInput = document.getElementById('ai-question-input')?.value?.trim() || '';
+        const marks = document.getElementById('ai-marks-select')?.value || '2 Marks';
+        const subId = document.getElementById('ai-subject-select')?.value || 'auto';
+        if (!qInput) return this.toast('Please type a question first.', 'error');
+
+        const verifiedBooks = this.getVerifiedBooks(subId === 'auto' ? null : subId);
+        const tokens = qInput.toLowerCase().split(/[\s,?.!।]+/).filter(w => w.length > 2);
+        let bestMatch = null;
+        let bestScore = 0;
+
+        for (const bk of verifiedBooks) {
+          for (const pg of (bk.pages || [])) {
+            const lower = (pg.extractedText || '').toLowerCase();
+            let score = 0;
+            for (const tk of tokens) {
+              if (lower.includes(tk)) score += 2;
+            }
+            if (score > bestScore) {
+              bestScore = score;
+              bestMatch = { book: bk, page: pg };
+            }
+          }
+        }
+
+        if (!bestMatch || bestScore === 0) {
+          this.state.aiResult = {
+            question: qInput,
+            answer: `${this.t('unverified_warning')}\n\nPlease request your textbook or chapter in Help & Support.`,
+            marks,
+            reference: 'No Verified Textbook Match',
+            textbookMatched: false
+          };
+        } else {
+          this.state.aiResult = {
+            question: qInput,
+            answer: `From ${bestMatch.book.bookName} (Page ${bestMatch.page.pageNumber}):\n\n${bestMatch.page.extractedText}`,
+            marks,
+            reference: `📖 ${bestMatch.book.bookName} • Page ${bestMatch.page.pageNumber}`,
+            textbookMatched: true
+          };
+        }
+        this.renderView();
+      }
+
+      viewImportantQuestions() {
+        return `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border space-y-2"><h1 class="text-xl font-extrabold">${this.t('nav_important')}</h1><p class="text-xs text-slate-500">Verified exam-important questions appear here as textbooks are published.</p></div>`;
+      }
+
+      viewMcqPractice() {
+        return `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border space-y-2"><h1 class="text-xl font-extrabold">${this.t('nav_mcq')}</h1><p class="text-xs text-slate-500">Chapter-wise MCQ practice for Class 11 & 12 Vocational.</p></div>`;
+      }
+
+      viewSavedQuestions() {
+        return `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border space-y-2"><h1 class="text-xl font-extrabold">${this.t('nav_saved')}</h1><p class="text-xs text-slate-500">Saved study answers appear here.</p></div>`;
+      }
+
+      viewUpdates() {
+        return `
+          <div class="space-y-4">
+            <h1 class="text-2xl font-extrabold">${this.t('nav_updates')}</h1>
+            ${this.state.updates.map(u => `
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-bold">${u.category}</span>
+                  <span class="text-slate-400">${u.date}</span>
+                </div>
+                <h3 class="font-extrabold text-base">${u.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${u.body}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      viewSupport() {
+        return `
+          <div class="max-w-2xl mx-auto space-y-6">
+            <h1 class="text-2xl font-extrabold">${this.t('nav_support')}</h1>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+              <select id="support-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option>Request Subject Textbook / Chapter</option>
+                <option>Request Mock Test Paper</option>
+                <option>General Student Support</option>
+              </select>
+              <textarea id="support-msg" rows="4" placeholder="Write which subject book, chapter, or mock test you need..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
+              <button onclick="app.submitSupportTicket()" class="w-full py-3 rounded-xl brand-gradient text-white text-xs font-extrabold">Submit Request</button>
+            </div>
+          </div>
+        `;
+      }
+
+      submitSupportTicket() {
+        const type = document.getElementById('support-type')?.value;
+        const message = document.getElementById('support-msg')?.value?.trim();
+        if (!message) return this.toast('Please write your message first.', 'error');
+        this.state.supportTickets.unshift({ id: 't_' + Date.now(), type, message, date: new Date().toLocaleDateString() });
+        this.broadcastLocalSync();
+        document.getElementById('support-msg').value = '';
+        this.toast('Request submitted successfully!', 'success');
+      }
+
+      viewAboutUs() {
+        return `
+          <div class="max-w-3xl mx-auto rounded-3xl brand-gradient text-white p-8 space-y-3 shadow-lg">
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-200">${this.state.config.orgName}</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">${this.state.config.siteName}</h1>
+            <p class="text-sm text-blue-100 leading-relaxed">
+              <strong>${this.state.config.tagline}</strong> — Created for West Bengal Class 11 & 12 Vocational students.
+            </p>
+          </div>
+        `;
+      }
+
+      viewContactUs() {
+        return `
+          <div class="max-w-2xl mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <h1 class="text-2xl font-extrabold">${this.t('nav_contact')}</h1>
+            <div class="flex items-center justify-between p-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+              <div>
+                <p class="text-xs font-bold uppercase opacity-90">Official Instagram Support</p>
+                <p class="text-base font-extrabold">@hnxmxcro</p>
+              </div>
+              <a href="https://instagram.com/hnxmxcro" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white text-purple-700 text-xs font-extrabold">Open DM</a>
+            </div>
+          </div>
+        `;
+      }
+
+      viewStudentProfile() {
+        const p = this.state.studentProfile;
+        return `
+          <div class="max-w-xl mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <h1 class="text-xl font-extrabold">${this.t('nav_profile')}</h1>
+            <div>
+              <label class="text-xs font-bold text-slate-500">Student Name</label>
+              <input id="prof-name" type="text" value="${p.name}" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-500">Class</label>
+              <select id="prof-class" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option ${p.classLevel === 'Class 11' ? 'selected' : ''}>Class 11</option>
+                <option ${p.classLevel === 'Class 12' ? 'selected' : ''}>Class 12</option>
+              </select>
+            </div>
+            <button onclick="app.saveStudentProfile()" class="w-full py-3 rounded-xl brand-gradient text-white text-xs font-extrabold">Save Profile</button>
+          </div>
+        `;
+      }
+
+      saveStudentProfile() {
+        this.state.studentProfile.name = document.getElementById('prof-name')?.value || 'WB Vocational Student';
+        this.state.studentProfile.classLevel = document.getElementById('prof-class')?.value || 'Class 12';
+        SafeStorage.set('vs_student_profile', this.state.studentProfile);
+        this.toast('Profile saved!', 'success');
+        this.renderView();
+      }
+
+      // =========================================================================
+      // 4. PROTECTED SUPER ADMIN PORTAL (PHOTO UPLOAD + MOCK TEST + PDF PERMISSION)
+      // =========================================================================
+      renderAdminPortal() {
+        if (!this.state.isAdminAuthenticated) return this.viewHome();
+
+        const tab = this.state.adminTab;
+        const headerBar = `
+          <div class="mb-6 p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h1 class="font-extrabold text-base sm:text-lg">Super Admin Knowledge & Control Center</h1>
+                <p class="text-xs text-slate-400">Upload textbook photos/PDFs, create mock test papers & control PDF permissions</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="app.switchAdminTab('book-upload')" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold">Upload Book/Photos</button>
+              <button onclick="app.switchAdminTab('mock-mgr')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Mock Tests</button>
+              <button onclick="app.switchPortal('student')" class="px-3.5 py-2 rounded-xl bg-white text-slate-950 text-xs font-extrabold">Student View</button>
+              <button onclick="app.logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Lock Admin</button>
+            </div>
+          </div>
+        `;
+
+        const tabs = {
+          'book-upload': () => this.adminBookUploadView(),
+          'book-verify': () => this.adminBookVerificationView(),
+          'mock-mgr': () => this.adminMockTestManagerView(),
+          'subjects-mgr': () => this.adminSubjectsManagerView(),
+          'control': () => this.adminControlView(),
+          'updates-mgr': () => this.adminUpdatesSupportView()
+        };
+
+        return headerBar + (tabs[tab] ? tabs[tab]() : tabs['book-upload']());
+      }
+
+      adminBookUploadView() {
+        const photos = this.state.uploadPhotos || [];
+        return `
+          <div class="max-w-4xl space-y-6">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-5 shadow-sm">
+              <h2 class="text-lg font-extrabold">1. Upload Textbook, Page Photos (JPG/PNG) or PDF</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold text-slate-500">Subject *</label>
+                  <select id="up-subject-id" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    ${this.state.subjects.map(s => `<option value="${s.id}">${s.name} (${s.nameBn || ''})</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-slate-500">Textbook Name *</label>
+                  <input id="up-book-name" type="text" placeholder="e.g., Class 12 Vocational Bengali" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+                </div>
+              </div>
+
+              <!-- Dedicated Photo & PDF Upload Box -->
+              <div class="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-purple-400 dark:border-purple-700 bg-purple-50/50 dark:bg-purple-950/20 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shrink-0">
+                      <i data-lucide="camera" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="font-extrabold text-sm">Upload Textbook Page Photos (JPG / PNG) or PDF</p>
+                      <p class="text-[11px] text-slate-500">Select one or multiple page photos from your phone/computer or upload a PDF file.</p>
+                    </div>
+                  </div>
+                  <label class="px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold cursor-pointer text-center shrink-0 shadow">
+                    Choose Photos / PDF
+                    <input type="file" accept="image/jpeg,image/jpg,image/png,image/webp,.pdf,application/pdf" multiple onchange="app.handleAdminBookPhotoUpload(event)" class="hidden" />
+                  </label>
+                </div>
+
+                ${photos.length > 0 ? `
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <span class="text-emerald-700 dark:text-emerald-300">✓ ${photos.length} Photo/Page(s) Attached</span>
+                      <button type="button" onclick="app.state.uploadPhotos=[]; app.renderView();" class="text-rose-600 hover:underline">Remove All Photos</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      ${photos.map((ph, idx) => `
+                        <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5">
+                          <img src="${ph.dataUrl}" alt="Page ${idx + 1}" class="w-full h-24 object-cover rounded-lg" />
+                          <div class="flex items-center justify-between mt-1 px-1 text-[10px] font-bold">
+                            <span>Page ${idx + 1}</span>
+                            <button type="button" onclick="app.state.uploadPhotos.splice(${idx},1); app.renderView();" class="text-rose-600">✕</button>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Chapter Title & Direct Text / Notes -->
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-slate-500">Chapter Title & Notes / Text</label>
+                <input id="up-chapter-title" type="text" placeholder="Chapter Title (e.g., অধ্যায় ১: গদ্য ও ব্যাকরণ)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+                <textarea id="up-direct-text" rows="4" placeholder="Write or paste chapter notes, photo captions, or study text here..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
+              </div>
+
+              <button onclick="app.saveUploadedBookWithPhotos()" class="w-full py-3.5 rounded-xl brand-gradient text-white font-extrabold text-sm shadow-lg">
+                Save Book & Photos to Verification Desk →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      async handleAdminBookPhotoUpload(event) {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+
+        for (const file of files) {
+          if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+            if (!window.pdfjsLib) {
+              this.toast('PDF reader unavailable offline. Please upload JPG/PNG page photos or paste text.', 'info');
+              continue;
+            }
+            try {
+              const buf = await file.arrayBuffer();
+              const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+              for (let p = 1; p <= Math.min(pdf.numPages, 15); p++) {
+                const page = await pdf.getPage(p);
+                const tc = await page.getTextContent();
+                const txt = tc.items.map(it => it.str).join(' ').trim();
+                const vp = page.getViewport({ scale: 1.0 });
+                const canvas = document.createElement('canvas');
+                canvas.width = vp.width;
+                canvas.height = vp.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+                this.state.uploadPhotos.push({
+                  name: `${file.name} (p.${p})`,
+                  dataUrl: canvas.toDataURL('image/jpeg', 0.72),
+                  text: txt
+                });
+                canvas.width = 0;
+                canvas.height = 0;
+              }
+            } catch (e) {
+              this.toast(`Could not read PDF ${file.name}`, 'error');
+            }
+          } else if (file.type.startsWith('image/')) {
+            const dataUrl = await new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.onerror = () => resolve(null);
+              reader.readAsDataURL(file);
+            });
+            if (dataUrl) {
+              this.state.uploadPhotos.push({
+                name: file.name,
+                dataUrl,
+                text: ''
+              });
+            }
+          }
+        }
+        this.renderView();
+        this.toast(`${this.state.uploadPhotos.length} item(s) ready!`, 'success');
+      }
+
+      saveUploadedBookWithPhotos() {
+        const subjectId = document.getElementById('up-subject-id')?.value;
+        const bookName = document.getElementById('up-book-name')?.value?.trim();
+        const chapterTitle = document.getElementById('up-chapter-title')?.value?.trim() || 'Chapter 1';
+        const directText = document.getElementById('up-direct-text')?.value?.trim() || '';
+        const photos = this.state.uploadPhotos || [];
+
+        if (!bookName) {
+          this.toast('Please enter the Textbook Name.', 'error');
+          return;
+        }
+        if (!directText && photos.length === 0) {
+          this.toast('Please upload page photos/PDF or enter chapter text.', 'error');
+          return;
+        }
+
+        const pages = [];
+        if (photos.length > 0) {
+          photos.forEach((ph, idx) => {
+            pages.push({
+              pageNumber: idx + 1,
+              chapterTitle,
+              extractedText: ph.text || (idx === 0 && directText ? directText : `Uploaded Textbook Photo: ${ph.name}`),
+              imageDataUrl: ph.dataUrl
+            });
+          });
+        } else {
+          pages.push({
+            pageNumber: 1,
+            chapterTitle,
+            extractedText: directText,
+            imageDataUrl: null
+          });
+        }
+
+        const newBook = {
+          id: 'book_' + Date.now(),
+          subjectId,
+          bookName,
+          classLevel: 'Class 12 Vocational',
+          session: '2026-27',
+          status: 'pending_verification',
+          chapters: [{
+            id: 'ch_' + Date.now(),
+            chapterNumber: 1,
+            title: chapterTitle,
+            startPage: 1,
+            endPage: pages.length
+          }],
+          pages,
+          uploadedAt: new Date().toLocaleString()
+        };
+
+        this.state.books.unshift(newBook);
+        this.state.uploadPhotos = [];
+        this.state.verifyingBookId = newBook.id;
+        this.broadcastLocalSync();
+        this.switchAdminTab('book-verify');
+        this.toast('Saved to Verification Desk! Click Approve & Publish to show to students.', 'success');
+      }
+
+      adminBookVerificationView() {
+        const books = this.state.books || [];
+        if (!books.length) {
+          return `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border text-center space-y-3"><p class="font-bold">No Books in Verification Desk</p><button onclick="app.switchAdminTab('book-upload')" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-bold">Upload Book / Photos</button></div>`;
+        }
+        const book = books.find(b => b.id === this.state.verifyingBookId) || books[0];
+        return `
+          <div class="space-y-5">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex-1 min-w-[200px]">
+                <label class="text-[11px] font-bold text-slate-400">Select Uploaded Book</label>
+                <select onchange="app.state.verifyingBookId=this.value; app.renderView();" class="mt-1 w-full px-3 py-2 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                  ${books.map(b => `<option value="${b.id}" ${b.id === book.id ? 'selected' : ''}>[${b.status.toUpperCase()}] ${b.bookName}</option>`).join('')}
+                </select>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="app.approveAndPublishBook('${book.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">✓ Approve & Publish</button>
+                <button onclick="app.deleteBook('${book.id}')" class="px-3.5 py-2.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">Delete</button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              ${(book.pages || []).map(pg => `
+                <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                  <p class="text-xs font-extrabold">Page #${pg.pageNumber}</p>
+                  ${pg.imageDataUrl ? `<img src="${pg.imageDataUrl}" class="max-h-60 rounded-lg object-contain border" />` : ''}
+                  <p class="text-xs whitespace-pre-line bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">${pg.extractedText}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      approveAndPublishBook(bookId) {
+        const bk = this.state.books.find(b => b.id === bookId);
+        if (!bk) return;
+        bk.status = 'verified';
+        this.broadcastLocalSync();
+        this.renderNavigation();
+        this.renderView();
+        this.toast(`"${bk.bookName}" is now published for students!`, 'success');
+      }
+
+      deleteBook(bookId) {
+        this.state.books = this.state.books.filter(b => b.id !== bookId);
+        this.broadcastLocalSync();
+        this.renderNavigation();
+        this.renderView();
+        this.toast('Book deleted.', 'info');
+      }
+
+      // =========================================================================
+      // ADMIN MOCK TEST PAPER CREATOR + PDF PERMISSION TOGGLE
+      // =========================================================================
+      adminMockTestManagerView() {
+        const allowed = !!this.state.config.allowStudentMockPdf;
+        const draftPhoto = this.state.mockPhotoDraft?.dataUrl || '';
+
+        return `
+          <div class="max-w-4xl space-y-6">
+            <!-- Permission Banner -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+              <div>
+                <h3 class="text-sm font-extrabold">Student Print & PDF Download Permission</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  ${allowed
+                    ? 'Currently ALLOWED: Students can print Mock Test Papers and download .PDF files.'
+                    : 'Currently LOCKED: Students see "Print & PDF download is currently locked by Admin."'}
+                </p>
+              </div>
+              <button onclick="app.toggleStudentMockPdfPermission()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold shadow ${allowed ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                ${allowed ? '✓ Allowed (Click to Lock)' : '🔒 Locked (Click to Allow)'}
+              </button>
+            </div>
+
+            <!-- Create Mock Test Paper Form -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-sm">
+              <h2 class="text-lg font-extrabold">Create New Mock Test Paper</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="mock-title-input" type="text" placeholder="Mock Test Title" class="sm:col-span-2 px-3 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+                <select id="mock-subject-input" class="px-3 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                  ${this.state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                </select>
+                <input id="mock-marks-input" type="text" value="70 Marks" placeholder="Full Marks" class="px-3 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+                <input id="mock-time-input" type="text" value="3 Hours" placeholder="Duration" class="px-3 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+                <input id="mock-class-input" type="text" value="Class 12 Vocational" placeholder="Class" class="px-3 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+              </div>
+
+              <div>
+                <label class="text-xs font-bold text-slate-500">Instructions</label>
+                <input id="mock-inst-input" type="text" value="Answer all questions neatly. Read diagrams/photos carefully." class="mt-1 w-full px-3 py-2 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs" />
+              </div>
+
+              <!-- Optional Photo Attachment for Mock Test Paper -->
+              <div class="p-4 rounded-xl border border-dashed border-purple-300 dark:border-purple-700 bg-purple-50/40 dark:bg-purple-950/20 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold">Attach Question Paper Photo / Diagram (Optional)</span>
+                  <label class="px-3.5 py-1.5 rounded-xl brand-gradient text-white text-xs font-bold cursor-pointer">
+                    Choose Photo
+                    <input type="file" accept="image/*" onchange="app.handleMockPhotoUpload(event)" class="hidden" />
+                  </label>
+                </div>
+                ${draftPhoto ? `
+                  <div class="space-y-2">
+                    <img src="${draftPhoto}" class="max-h-44 rounded-lg object-contain border bg-white" />
+                    <input id="mock-photo-caption" type="text" value="${this.state.mockPhotoDraft.caption || ''}" placeholder="Photo caption (e.g., Circuit / Block Diagram)" class="w-full px-3 py-2 rounded-lg border bg-white dark:bg-slate-900 text-xs" />
+                  </div>
+                ` : ''}
+              </div>
+
+              <div>
+                <label class="text-xs font-bold text-slate-500">Questions (One question per line)</label>
+                <textarea id="mock-questions-input" rows="5" placeholder="1. Explain ... (2 Marks)&#10;2. Define ... (5 Marks)" class="mt-1 w-full p-3 rounded-xl border bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
+              </div>
+
+              <button onclick="app.createMockTestPaper()" class="w-full py-3 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-lg">
+                Publish Mock Test Paper to Students
+              </button>
+            </div>
+
+            <!-- Existing Mock Tests List -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border p-5 space-y-3">
+              <h3 class="font-extrabold text-sm">Published Mock Test Papers (${this.state.mockTests.length})</h3>
+              ${this.state.mockTests.map((m, i) => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <p class="font-bold">${m.title}</p>
+                    <p class="text-[11px] text-slate-500">${m.fullMarks} • ${(m.questions || []).length} Questions</p>
+                  </div>
+                  <button onclick="app.state.mockTests.splice(${i},1); app.broadcastLocalSync(); app.renderView();" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Delete</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      handleMockPhotoUpload(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          this.state.mockPhotoDraft.dataUrl = reader.result;
+          this.renderView();
+          this.toast('Mock test photo attached!', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      createMockTestPaper() {
+        const title = document.getElementById('mock-title-input')?.value?.trim();
+        const subjectId = document.getElementById('mock-subject-input')?.value;
+        const fullMarks = document.getElementById('mock-marks-input')?.value?.trim() || '70 Marks';
+        const duration = document.getElementById('mock-time-input')?.value?.trim() || '3 Hours';
+        const classLevel = document.getElementById('mock-class-input')?.value?.trim() || 'Class 12 Vocational';
+        const instructions = document.getElementById('mock-inst-input')?.value?.trim() || '';
+        const rawQs = document.getElementById('mock-questions-input')?.value || '';
+        const caption = document.getElementById('mock-photo-caption')?.value?.trim() || this.state.mockPhotoDraft.caption || '';
+        const questions = rawQs.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+        if (!title || questions.length === 0) {
+          this.toast('Please enter Mock Test Title and at least one question.', 'error');
+          return;
+        }
+
+        const newMock = {
+          id: 'mock_' + Date.now(),
+          title,
+          subjectId,
+          classLevel,
+          fullMarks,
+          duration,
+          instructions,
+          photoDataUrl: this.state.mockPhotoDraft.dataUrl || '',
+          photoCaption: caption,
+          questions,
+          createdAt: new Date().toLocaleDateString()
+        };
+
+        this.state.mockTests.unshift(newMock);
+        this.state.activeMockTestId = newMock.id;
+        this.state.mockPhotoDraft = { dataUrl: '', caption: '' };
+        this.broadcastLocalSync();
+        this.renderView();
+        this.toast('Mock Test Paper published!', 'success');
+      }
+
+      toggleStudentMockPdfPermission() {
+        this.state.config.allowStudentMockPdf = !this.state.config.allowStudentMockPdf;
+        this.broadcastLocalSync();
+        this.renderView();
+        this.toast(
+          this.state.config.allowStudentMockPdf
+            ? 'Students can now Print & Download Mock Test PDFs.'
+            : 'Student Print & PDF download locked.',
+          'info'
+        );
+      }
+
+      adminSubjectsManagerView() {
+        return `
+          <div class="max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border p-6 space-y-3">
+            <h2 class="text-lg font-extrabold">7 Subject Categories</h2>
+            ${this.state.subjects.map((sub, idx) => `
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-2">
+                <input type="text" value="${sub.name}" onchange="app.state.subjects[${idx}].name=this.value; app.broadcastLocalSync(); app.toast('Updated!', 'success');" class="px-3 py-1.5 rounded-lg border text-xs font-bold bg-white dark:bg-slate-900" />
+                <button onclick="app.state.subjects[${idx}].enabled = app.state.subjects[${idx}].enabled === false; app.broadcastLocalSync(); app.renderView();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${sub.enabled !== false ? 'bg-emerald-600 text-white' : 'bg-slate-400 text-white'}">
+                  ${sub.enabled !== false ? 'Active' : 'Hidden'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      adminControlView() {
+        const cfg = this.state.config;
+        return `
+          <div class="max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border p-6 space-y-4">
+            <h2 class="text-lg font-extrabold">Website & Student Permission Controls</h2>
+
+            <div class="flex items-center justify-between p-4 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800">
+              <div>
+                <p class="text-xs font-extrabold">Allow Students to Print & Download Mock Test PDF</p>
+                <p class="text-[11px] text-slate-500">Controls Print Mock Paper & Download PDF buttons in Mock Test Papers</p>
+              </div>
+              <button onclick="app.toggleStudentMockPdfPermission()" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${cfg.allowStudentMockPdf ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                ${cfg.allowStudentMockPdf ? 'ALLOWED' : 'LOCKED'}
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30">
+              <span class="text-xs font-bold text-rose-700 dark:text-rose-300">Maintenance Mode</span>
+              <button onclick="app.state.config.maintenanceMode = !app.state.config.maintenanceMode; app.broadcastLocalSync(); app.renderView();" class="px-3 py-1 rounded-full text-xs font-bold ${cfg.maintenanceMode ? 'bg-rose-600 text-white' : 'bg-slate-300 text-slate-800'}">
+                ${cfg.maintenanceMode ? 'ACTIVE' : 'OFF'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      adminUpdatesSupportView() {
+        return `
+          <div class="max-w-3xl space-y-6">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border p-6 space-y-3">
+              <h2 class="text-lg font-extrabold">Publish Student Notice</h2>
+              <input id="adm-upd-title" type="text" placeholder="Notice Title" class="w-full px-3 py-2 rounded-xl border text-xs bg-slate-50 dark:bg-slate-800" />
+              <textarea id="adm-upd-body" rows="2" placeholder="Notice Details..." class="w-full p-3 rounded-xl border text-xs bg-slate-50 dark:bg-slate-800"></textarea>
+              <button onclick="app.publishUpdate()" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-bold">Publish Notice</button>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border p-6 space-y-2">
+              <h3 class="font-extrabold text-sm">Student Requests (${this.state.supportTickets.length})</h3>
+              ${this.state.supportTickets.map(t => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs"><strong>${t.type}:</strong> ${t.message}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      publishUpdate() {
+        const title = document.getElementById('adm-upd-title')?.value?.trim();
+        const body = document.getElementById('adm-upd-body')?.value?.trim();
+        if (!title || !body) return;
+        this.state.updates.unshift({ id: 'u_' + Date.now(), title, category: 'Notice', body, date: new Date().toLocaleDateString() });
+        this.broadcastLocalSync();
+        this.renderView();
+        this.toast('Notice published!', 'success');
+      }
+    }
+
+    window.app = new VocationalSathiEngine();
+  </script>
+</body>
+</html>
